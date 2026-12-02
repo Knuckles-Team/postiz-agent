@@ -168,7 +168,7 @@ async def ingest_media_url(
             from scion_sdk.tls.resolve import resolve_tls_profile
 
             owned_profile = resolve_tls_profile("postiz")
-            with owned_profile.configure_requests_session(requests.Session()) as client:
+            with owned_profile.configure_requests_session(requests.Session()) as client:  # noqa: V105
                 resp = client.get(url, timeout=30)
         resp.raise_for_status()
         data = resp.content

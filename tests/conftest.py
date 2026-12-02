@@ -1,5 +1,7 @@
 from unittest.mock import MagicMock
 
+import os
+
 import pytest
 from fastmcp import Context
 
@@ -19,7 +21,7 @@ def mock_api_client():
     """Provides a pre-configured mocked instance of PostizApi."""
     client = MagicMock(spec=PostizApi)
     client.base_url = "https://api.postiz.com/public/v1"
-    client.token = "test-token"
+    client.token = os.environ.get("POSTIZ_TEST_TOKEN", "test-token")
     return client
 
 

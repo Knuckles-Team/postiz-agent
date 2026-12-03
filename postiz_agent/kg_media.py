@@ -25,7 +25,6 @@ from typing import Any
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -33,11 +32,13 @@ from scion_sdk.ingest import (
     current_ingest,
 )
 
+from postiz_agent.kg_ingest import CONTRACT
+
 logger = logging.getLogger("postiz_agent.kg_media")
 
 _SOURCE = connector_name("postiz_agent")
 _DOMAIN = "social"
-_BINDING = IngestBinding(connector=_SOURCE, stream=_DOMAIN)
+_BINDING = CONTRACT.bind(_SOURCE, _DOMAIN)
 
 
 def _media_type_for(mime: str) -> str:

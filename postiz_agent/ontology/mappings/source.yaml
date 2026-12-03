@@ -12,7 +12,7 @@ sync:
   text_field: content
   updated_field: publishDate
   doc_type: social_post
-  tool_schema_sha256: c70d17f69e5f666e522b00be26d756116c3082eda29926720723836d734ac3bc
+  tool_schema_sha256: 4dfaadc0f615a9f2f4985c31339d30ffcc377726dcae89746cbb4bc821fe0b83
 - preset: postiz-channels
   server: postiz-mcp
   tool: postiz_list_integrations
@@ -21,7 +21,7 @@ sync:
   title_field: name
   text_field: name
   doc_type: social_channel
-  tool_schema_sha256: 255e9b67da4bdc245011453c360e95ef28a98ab5d4b33c341ef429bcff73d68c
+  tool_schema_sha256: 356f9a598eef5f8c12fdf1f519b54652e42421edb1b61d9f554a1c5f9e1ccac2
 - preset: postiz-media
   server: postiz-mcp
   tool: postiz_list_media
@@ -32,7 +32,7 @@ sync:
   text_field: name
   updated_field: createdAt
   doc_type: social_media_asset
-  tool_schema_sha256: d04cfae4bad542b7c8967ce17d4c396e69ec9fd860d94c9e8212aad48b978300
+  tool_schema_sha256: be1a72f4df27cdd6e6472c5a8bdee630a8c58a5b685436d3426a03be11a90ecb
 - preset: postiz-notifications
   server: postiz-mcp
   tool: postiz_list_notifications
@@ -43,7 +43,7 @@ sync:
   text_field: content
   updated_field: createdAt
   doc_type: social_notification
-  tool_schema_sha256: caaee0393d1efa8a56c25d6842753bff2544b2e21ed20b15d0f53cad5e283664
+  tool_schema_sha256: 57d6bc9f93c0643e1337cce1d3ddf1d9bd1cb9587ca45190d8316e83b8f6c840
 governance:
   default_acl: quarantine
   identity: opaque-reference

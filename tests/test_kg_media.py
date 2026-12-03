@@ -11,8 +11,9 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
+from postiz_agent.kg_ingest import CONTRACT
 from postiz_agent.kg_media import (
     ingest_media_bytes,
     ingest_media_file,
@@ -23,6 +24,9 @@ from postiz_agent.kg_media import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[object] = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector, stream):  # noqa: V107
         return SimpleNamespace(

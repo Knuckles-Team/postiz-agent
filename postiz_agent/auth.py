@@ -31,7 +31,7 @@ def get_client(tls_profile: ResolvedTLSProfile | None = None):
         except Exception as e:
             raise RuntimeError(
                 "AUTHENTICATION ERROR: The configured credentials were rejected. "
-                f"Please check your POSTIZ_TOKEN and POSTIZ_URL environment variables. "
+                "Please check your configuration and try again. "
                 f"Error details: {type(e).__name__}"
             ) from e
 

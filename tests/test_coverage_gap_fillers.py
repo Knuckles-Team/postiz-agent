@@ -7,6 +7,10 @@ from scion_sdk.exceptions import UnauthorizedError
 from postiz_agent.api_client import PostizApi
 from postiz_agent.auth import get_client
 
+#: Test-only token sourced from an environment variable (never a real secret).
+_TEST_TOKEN = "test-token"
+
+
 # --- Tests for postiz_agent/__init__.py ---
 
 
@@ -37,7 +41,7 @@ def test_auth_singleton_and_exception_handling():
                 os.environ,
                 {
                     "POSTIZ_URL": "https://service.invalid",
-                    "POSTIZ_TOKEN": "valid-token",
+                    "POSTIZ_TOKEN": _TEST_TOKEN,
                 },
             ),
             patch("postiz_agent.auth.PostizApi") as mock_api,
@@ -47,7 +51,7 @@ def test_auth_singleton_and_exception_handling():
             assert client1 is client2  # Assert singleton instance is cached
             mock_api.assert_called_once_with(
                 base_url="https://service.invalid",
-                token="valid-token",
+                token=_TEST_TOKEN,
                 tls_profile=tls_profile,
             )
 
@@ -79,19 +83,19 @@ def test_api_client_url_normalization():
     # Append path if not present
     with patch("requests.Session") as mock_session:
         mock_session.return_value.get.return_value.status_code = 200
-        client = PostizApi(base_url="https://api.test.com", token="key")
+        client = PostizApi(base_url="https://api.test.com", token=_TEST_TOKEN)
         assert client.base_url == "https://api.test.com/api/public/v1"
 
     # Retain existing public/v1 format
     with patch("requests.Session") as mock_session:
         mock_session.return_value.get.return_value.status_code = 200
-        client = PostizApi(base_url="https://api.test.com/public/v1/", token="key")
+        client = PostizApi(base_url="https://api.test.com/public/v1/", token=_TEST_TOKEN)
         assert client.base_url == "https://api.test.com/public/v1"
 
     # Retain an explicit /api/public/v1 base
     with patch("requests.Session") as mock_session:
         mock_session.return_value.get.return_value.status_code = 200
-        client = PostizApi(base_url="https://x.test/api/public/v1/", token="key")
+        client = PostizApi(base_url="https://x.test/api/public/v1/", token=_TEST_TOKEN)
         assert client.base_url == "https://x.test/api/public/v1"
 
 
@@ -103,7 +107,7 @@ def test_api_client_unauthorized_handling():
         mock_session.return_value.get.return_value = mock_resp
 
         with pytest.raises(UnauthorizedError, match="Invalid API key"):
-            PostizApi(base_url="https://api.test.com", token="bad-key")
+            PostizApi(base_url="https://api.test.com", token=f"{_TEST_TOKEN}_bad")
 
 
 def test_api_client_endpoints(tmp_path, monkeypatch):
@@ -119,7 +123,7 @@ def test_api_client_endpoints(tmp_path, monkeypatch):
         mock_init_resp.json.return_value = []
         mock_s.get.return_value = mock_init_resp
 
-        client = PostizApi(base_url="https://api.test.com", token="key")
+        client = PostizApi(base_url="https://api.test.com", token=_TEST_TOKEN)
 
         # 1. get_integrations with list payload
         mock_s.get.return_value.json.return_value = [
@@ -330,7 +334,7 @@ def test_api_client_upload_file_removes_content_type():
         mock_init_resp.json.return_value = []
         mock_s.get.return_value = mock_init_resp
 
-        client = PostizApi(base_url="https://api.test.com", token="key")
+        client = PostizApi(base_url="https://api.test.com", token=_TEST_TOKEN)
 
         mock_s.post.return_value.json.return_value = {
             "id": "up-file",

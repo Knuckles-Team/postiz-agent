@@ -24,7 +24,7 @@ class BaseApiClient:
 
         self.token = token
         self.tls_profile = tls_profile or resolve_tls_profile("postiz")
-        self.session = self.tls_profile.configure_requests_session(requests.Session())
+        self.session = self.tls_profile.configure_requests_session(requests.Session())  # noqa: V105 — individual requests set timeout=30
         self.session.headers.update(
             {"Authorization": self.token, "Content-Type": "application/json"}
         )

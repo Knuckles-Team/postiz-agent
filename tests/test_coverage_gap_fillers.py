@@ -315,6 +315,11 @@ def test_api_client_endpoints(tmp_path, monkeypatch):
             "id": "up-file",
             "path": "/path/file",
         }
+        # mimetypes reads its tables through open() on first use; load them
+        # before open is patched so the patched open is not read as a table.
+        import mimetypes
+
+        mimetypes.init()
         with patch("builtins.open", MagicMock()):
             upload_file_res = client.postiz_upload_file("dummy_file.png")
             assert upload_file_res.id == "up-file"

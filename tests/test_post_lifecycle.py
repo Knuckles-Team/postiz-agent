@@ -7,11 +7,15 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from postiz_agent.lifecycle import (
+    GUARDS,
+    POST_LIFECYCLE,
     TRANSITIONS,
     IllegalTransition,
     PostEvent,
     PostState,
     PublishingStore,
+    governed_machine,
+    guard_facts,
     intent_event,
     post_transition,
     reconcile,
@@ -237,3 +241,95 @@ def test_release_id_relinks_a_published_post():
     client.session.put.return_value = _ok({"ok": True})
     client.postiz_update_release_id("p", "r1")
     assert client.session.put.call_count == 1
+
+
+@pytest.mark.spec("CONN-POSTIZ-AGENT-R010.7")
+def test_descriptor_matches_the_transition_table():
+    edges = {(e.from_state, e.event, e.to_state) for e in POST_LIFECYCLE.transitions}
+    assert edges == {(str(a), str(b), str(c)) for (a, b), c in TRANSITIONS.items()}
+    assert POST_LIFECYCLE.state_field == "state"
+    assert POST_LIFECYCLE.terminals == ("Deleted",)
+    assert (
+        {g.name for g in POST_LIFECYCLE.guards}
+        == set(GUARDS.values())
+        == {
+            "editable_state",
+            "retry_from_error",
+            "schedule_in_future",
+            "delete_published_unlists",
+        }
+    )
+    guarded = {
+        (e.from_state, e.event): e.guard for e in POST_LIFECYCLE.transitions if e.guard
+    }
+    assert guarded[("Error", "Retry")] == "retry_from_error"
+    assert guarded[("Published", "Delete")] == "delete_published_unlists"
+    assert ("Draft", "Delete") not in guarded
+
+
+class _Sink:
+    """A sink whose run is the API call the governed guard must precede."""
+
+    domain = "postiz"
+    enable_flag = "POSTIZ_ENABLE_WRITE"
+
+    def __init__(self):
+        self.calls = []
+
+    def run(self, ctx, ops, *, dry_run):
+        from scion_sdk.writeback_sinks.core import WritebackResult
+
+        self.calls.append(dry_run)
+        return WritebackResult(target=self.domain)
+
+
+def _governed(tmp_path, state, event, facts, sink):
+    from scion_sdk.writeback_sinks.core import WritebackContext
+    from scion_sdk.writeback_sinks.governed import SinkGrant, execute_governed
+
+    ops = {
+        "expected_source_version": "v1",
+        "_state_machine": governed_machine(state, event, "v1", facts),
+    }
+    grant = SinkGrant(
+        target="postiz", enable_flag="POSTIZ_ENABLE_WRITE", write_enabled=True
+    )
+    return execute_governed(
+        sink, WritebackContext(), ops, grant=grant, dry_run=False, root=tmp_path
+    )
+
+
+@pytest.mark.spec("CONN-POSTIZ-AGENT-R010.7")
+def test_governed_writeback_refuses_illegal_move_with_zero_api_calls(tmp_path):
+    from scion_sdk.state_machine import StateTransitionRefused
+
+    sink = _Sink()
+    for state, event, facts, guard in (
+        (S.PUBLISHED, E.EDIT, guard_facts(S.PUBLISHED), ""),
+        (S.DELETED, E.DELETE, guard_facts(S.DELETED), ""),
+        (S.DRAFT, E.RETRY, guard_facts(S.DRAFT), ""),
+        (
+            S.DRAFT,
+            E.SCHEDULE,
+            guard_facts(S.DRAFT, datetime.now(UTC) - timedelta(days=1)),
+            "schedule_in_future",
+        ),
+    ):
+        with pytest.raises(StateTransitionRefused) as raised:
+            _governed(tmp_path, state, event, facts, sink)
+        refusal = raised.value
+        assert refusal.code == "STATE_TRANSITION_REFUSED"
+        assert (refusal.machine, refusal.from_state, refusal.event, refusal.guard) == (
+            "PostLifecycle",
+            str(state),
+            str(event),
+            guard,
+        )
+    assert sink.calls == []
+
+
+@pytest.mark.spec("CONN-POSTIZ-AGENT-R010.7")
+def test_governed_writeback_runs_a_legal_move_once(tmp_path):
+    sink = _Sink()
+    _governed(tmp_path, S.ERROR, E.RETRY, guard_facts(S.ERROR), sink)
+    assert sink.calls == [False]

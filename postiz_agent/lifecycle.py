@@ -22,6 +22,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
+from scion_sdk.state_machine import GuardDecl, StateMachineDescriptor, TransitionDecl
+
 MACHINE = "PostLifecycle"
 
 
@@ -148,6 +150,57 @@ def state_of(post: Mapping[str, Any], publishing: bool = False) -> PostState:
     if publishing and observed in (S.DRAFT, S.QUEUED):
         return S.PUBLISHING
     return observed
+
+
+#: The guard each transition carries; Delete is guarded only from Published.
+_GUARDED = {
+    (state, event): GUARDS[event]
+    for (state, event) in TRANSITIONS
+    if event in GUARDS and (event is not E.DELETE or state is S.PUBLISHED)
+}
+
+#: The machine as the SDK governed write-back contract reads it (the state field is
+#: the server ``state``; a guard holds when the fact of its own name is true).
+POST_LIFECYCLE = StateMachineDescriptor(
+    name=MACHINE,
+    state_field="state",
+    states=tuple(str(state) for state in PostState),
+    initial=str(S.DRAFT),
+    terminals=(str(S.DELETED),),
+    transitions=tuple(
+        TransitionDecl(
+            str(state), str(event), str(nxt), _GUARDED.get((state, event), "")
+        )
+        for (state, event), nxt in TRANSITIONS.items()
+    ),
+    guards=tuple(GuardDecl(name, requires=(name,)) for name in GUARDS.values()),
+)
+
+
+def guard_facts(
+    state: PostState, publish_date: datetime | None = None, now: datetime | None = None
+) -> dict[str, bool]:
+    """The facts the four guards read, from the observed state and the publish date."""
+    current = now or datetime.now(UTC)
+    return {
+        "editable_state": state in (S.DRAFT, S.QUEUED),
+        "retry_from_error": state is S.ERROR,
+        "schedule_in_future": publish_date is not None and publish_date > current,
+        "delete_published_unlists": state is S.PUBLISHED,
+    }
+
+
+def governed_machine(
+    state: PostState, event: PostEvent, record_version: str, facts: Mapping[str, bool]
+) -> dict[str, Any]:
+    """The ``_state_machine`` payload a governed write proposal carries."""
+    return {
+        "descriptor": POST_LIFECYCLE,
+        "state": str(state),
+        "event": str(event),
+        "facts": dict(facts),
+        "record_version": record_version,
+    }
 
 
 # --- durable store for the connector-side Publishing state -------------------------

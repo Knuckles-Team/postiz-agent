@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.5] - 2026-12-03
+
+### Added
+- `POST_LIFECYCLE`, the post machine as an SDK state-machine descriptor, with `guard_facts` and `governed_machine`, so a governed write proposal refuses an illegal move with `STATE_TRANSITION_REFUSED` before any API call.
+
 ## [2.4.4] - 2026-12-03
 
 ### Changed

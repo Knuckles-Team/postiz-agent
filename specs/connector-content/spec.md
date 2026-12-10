@@ -9,6 +9,7 @@ The `postiz-mcp` server serves its packaged skills, prompts and ontology to any 
 ## Delivery mapping
 
 Component: postiz-agent connector
+Part: conn.business.postiz-agent — postiz-agent
 
 Code: ../../postiz_agent/__init__.py
 

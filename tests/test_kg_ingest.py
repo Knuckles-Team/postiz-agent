@@ -30,13 +30,13 @@ class _FakeTransport:
     async def accepted_contract(self, _connector):
         return AcceptedContract(CONTRACT.digest)
 
-    async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
+    async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
             connector=connector, stream=stream, accepted_checkpoint=None
         )
 
     async def submit(self, request: Any) -> Any:
-        self.requests.append(request)  # noqa: V105,V108 — mock transport; no real HTTP
+        self.requests.append(request)  # mock transport; no real HTTP
         return SimpleNamespace(
             affected_count=len(request.records),
             relationship_count=len(request.relationships),

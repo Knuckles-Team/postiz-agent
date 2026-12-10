@@ -92,7 +92,7 @@ class PostsClient(BaseApiClient):
                 from postiz_agent.kg_ingest import ingest_posts_blocking
 
                 ingest_posts_blocking(posts)
-            except Exception as e:  # noqa: BLE001 — ingestion never breaks a fetch
+            except Exception as e:  # ingestion never breaks a fetch
                 logger.debug("KG ingest: skipped (%s)", type(e).__name__)
         return [PostizPost(**p) for p in posts]
 

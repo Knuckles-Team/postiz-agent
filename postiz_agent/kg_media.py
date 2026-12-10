@@ -91,7 +91,7 @@ async def ingest_media_bytes(
     change_set = ChangeSet(media=(asset,))
     try:
         await service.submit(_BINDING, change_set)
-    except IngestError as e:  # noqa: BLE001 — engine/transport failure is non-fatal
+    except IngestError as e:  # engine/transport failure is non-fatal
         logger.warning("Operation failed: error_type=%s", type(e).__name__)
         return None
 
@@ -169,12 +169,12 @@ async def ingest_media_url(
             from scion_sdk.tls.resolve import resolve_tls_profile
 
             owned_profile = resolve_tls_profile("postiz")
-            with owned_profile.configure_requests_session(requests.Session()) as client:  # noqa: V105
+            with owned_profile.configure_requests_session(requests.Session()) as client:
                 resp = client.get(url, timeout=30)
         resp.raise_for_status()
         data = resp.content
         mime = resp.headers.get("Content-Type") or mimetypes.guess_type(url)[0]
-    except Exception as e:  # noqa: BLE001 — network/fetch failure is non-fatal
+    except Exception as e:  # network/fetch failure is non-fatal
         logger.warning("Operation failed: error_type=%s", type(e).__name__)
         return None
     finally:

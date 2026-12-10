@@ -205,7 +205,7 @@ def ingest_posts_blocking(
             return None
     try:
         receipt = service.submit_blocking(_BINDING, change_set)
-    except IngestError as e:  # noqa: BLE001 — engine/transport failure is non-fatal here
+    except IngestError as e:  # engine/transport failure is non-fatal here
         logger.warning("Operation failed: error_type=%s", type(e).__name__)
         return None
     return {"nodes": receipt.affected_count, "edges": receipt.relationship_count}

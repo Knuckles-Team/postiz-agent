@@ -75,9 +75,7 @@ def served():
 
 
 def _client() -> PostizApi:
-    with patch(
-        "postiz_agent.api.api_client_base.requests.Session"
-    ) as session_cls:
+    with patch("postiz_agent.api.api_client_base.requests.Session") as session_cls:
         session = MagicMock()
         session.headers = {}
         session_cls.return_value = session
@@ -110,7 +108,9 @@ def test_every_upstream_operation_is_one_typed_tool(served):
         assert "params_json" not in props, name
         assert by_name[name].description, name
         assert not by_name[name].description.startswith("Invoke the"), name
-    assert not any("action" in (t.inputSchema or {}).get("properties", {}) for t in tools)
+    assert not any(
+        "action" in (t.inputSchema or {}).get("properties", {}) for t in tools
+    )
     destructive = {
         t.name for t in tools if t.annotations and t.annotations.destructiveHint
     }
@@ -227,7 +227,7 @@ def test_upload_sends_multipart_over_a_json_session():
     import requests
 
     client = _client()
-    session = requests.Session()  # noqa: V105 — test mock; send is patched
+    session = requests.Session()  # test mock; send is patched
     session.headers.update({"Authorization": "t", "Content-Type": "application/json"})
     client.session = session
     client.headers = session.headers
@@ -236,7 +236,7 @@ def test_upload_sends_multipart_over_a_json_session():
     def _send(self, request, **kwargs):
         sent["content_type"] = request.headers.get("Content-Type", "")
         sent["authorization"] = request.headers.get("Authorization")
-        response = requests.Response()  # noqa: V105 — test mock; constructing response object
+        response = requests.Response()  # test mock; constructing response object
         response.status_code = 201
         response._content = b'{"id": "m1", "path": "p"}'
         return response

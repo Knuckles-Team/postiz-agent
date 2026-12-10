@@ -10,6 +10,7 @@ The `postiz-agent` repository owns Postiz operations and their source mappings.
 The shared connector SDK owns reusable transport, authentication, and MCP contracts.
 
 Component: Connector integration
+Part: conn.business.postiz-agent — postiz-agent
 Code: ../../postiz_agent/api/ ../../postiz_agent/ontology/ ../../postiz_agent/prompts/ ../../postiz_agent/skills/ ../../tests/
 
 ## Non-goals

@@ -18,3 +18,14 @@ Each proving test above includes the refusal or error case that its row names. A
 ## Quality and release proof
 
 Run `uv run pytest tests` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
+
+## Row test entries
+
+- `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R004.1`: `tests/test_surface_contracts.py::test_every_unbound_operation_is_served` (planned; the regenerating change adds the test): every operation of the measured universe is served by exactly one typed tool with its contract, link and location, and a second generation pass is byte-identical to the committed surface.
+
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R004.1` | n/a: the generation validates the pinned upstream routes before any surface change | n/a: the generation input is the pinned upstream routes; a missing or unparsable source refuses the generation before any surface changes | n/a: regeneration is a single build-time pass; no runtime state | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R004.1` (a partially regenerated surface is never committed; the pass is all-or-nothing and the suite must stay green) | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R004.1` (regeneration is deterministic: same input source, byte-identical output) | n/a: no runtime limit; the generation budget is set by the builder, not the served surface | n/a: the tool surface is the boundary; upstream auth stays with the existing token handling | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R004.1` (a regeneration against new upstream routes re-points the pinned source and re-proves the row) |

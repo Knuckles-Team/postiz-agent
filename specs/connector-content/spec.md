@@ -57,3 +57,28 @@ The fleet operator and the engine rely on this behaviour of `postiz-agent`: `pyp
 | FR-001 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002`, `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002.1`, `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002.2`, `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002.3` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The postiz-agent connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served broadcast session records reference a system through the broadcastedVia link?
+
+- Join keys: the served broadcast session identity and the system it references through broadcastedVia.
+- OWL: :BroadcastSession :broadcastedVia core:System.
+- SHACL: every served broadcast session that follows broadcastedVia resolves to a declared core:System.
+- UQL: SELECT ?d ?c WHERE { ?d a postiz:BroadcastSession ; postiz:broadcastedVia ?c . ?c a core:System }.
+
+### CQ-2 Which served broadcast session records reference a social post through the derivedFromContent link?
+
+- Join keys: the served broadcast session identity and the social post it references through derivedFromContent.
+- OWL: :BroadcastSession :derivedFromContent core:SocialPost.
+- SHACL: every served broadcast session that follows derivedFromContent resolves to a declared core:SocialPost.
+- UQL: SELECT ?d ?c WHERE { ?d a postiz:BroadcastSession ; postiz:derivedFromContent ?c . ?c a core:SocialPost }.
+
+### CQ-3 Which served engagement metric records reference a social post through the engagementOf link?
+
+- Join keys: the served engagement metric identity and the social post it references through engagementOf.
+- OWL: core:EngagementMetric :engagementOf core:SocialPost.
+- SHACL: every served engagement metric that follows engagementOf resolves to a declared core:SocialPost.
+- UQL: SELECT ?d ?c WHERE { ?d a core:EngagementMetric ; postiz:engagementOf ?c . ?c a core:SocialPost }.

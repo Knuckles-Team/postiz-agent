@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R006 Channel administrator agent.
 - [ ] T010 [US1] CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R007 Postiz operator agent.
 - [ ] T011 [US1] CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R008 Social Media Manager agent.
+- [ ] T012 [US1] CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.

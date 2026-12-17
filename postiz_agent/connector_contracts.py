@@ -1019,3 +1019,11 @@ ROLES = (
         description="Keeps the connected social channels healthy, connected and audited.",
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "postiz_ingest_analytics": "write",
+    "postiz_ingest_integrations": "write",
+    "postiz_ingest_posts": "write",
+}

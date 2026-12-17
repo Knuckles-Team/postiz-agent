@@ -23,3 +23,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T016 [US10] CONN-POSTIZ-AGENT-R010.6 Wiring and hot-path proof: an illegal move never reaches the server.
 - [ ] T017 [US10] CONN-POSTIZ-AGENT-R010.7 Declare the descriptor and refuse through the SDK writeback guard.
 - [x] T019 [US1] CONN-POSTIZ-AGENT-R011 Run on the scion-sdk the connector declares: bind the installed-version test.
+- [ ] T020 [US1] CONN-POSTIZ-AGENT-R012 Every hand-written tool states its effect: read, write or destructive.

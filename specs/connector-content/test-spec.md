@@ -10,6 +10,9 @@ Governing spec: [spec.md](spec.md).
 | T-004 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002.2` | `tests/test_pack_surface.py::test_ontology_states_and_transitions_equal_the_code_machine` and `tests/test_pack_surface.py::test_no_module_or_ontology_file_names_contentdraft` (planned) | Ontology and code agree and `ContentDraft` is absent. |
 | T-005 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002.3` | `tests/test_pack_surface.py::test_lifecycle_guidance_names_legal_moves_and_refusal_reasons` (planned) | Guidance names the moves and the reasons. |
 | T-006 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R003` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-007 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `postiz-channel-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `postiz-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-009 | `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `social_media_manager` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

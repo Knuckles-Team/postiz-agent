@@ -226,6 +226,9 @@ None. The constitution check passed.
 
 - `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R001`: `postiz-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `postiz_agent:connector` (`postiz_agent/__init__.py:12`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R002`: the SDK serves `postiz_agent/ontology/*.ttl` as `ontology://postiz-mcp/<file>` resources; the lifecycle classes of social.ttl are checked against `postiz_agent/lifecycle.py`.
+- `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `postiz_agent/prompts/postiz-channel-administrator.json` served by the SDK from the package.
+- `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `postiz_agent/prompts/postiz-operator.json` served by the SDK from the package.
+- `CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `postiz_agent/prompts/social_media_manager.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

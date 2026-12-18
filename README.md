@@ -1,4 +1,7 @@
 # Postiz Agent
+
+[![Pages](https://img.shields.io/badge/pages-postiz--agent-blue)](https://knuckles-team.github.io/postiz-agent/) [![Canopy](https://img.shields.io/badge/canopy-postiz--agent-green)](https://knuckles-team.github.io/architecture/#repo=postiz-agent) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## CLI or API | MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/postiz-agent)

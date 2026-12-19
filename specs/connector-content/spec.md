@@ -82,3 +82,5 @@ The postiz-agent connector's served record classes join with the classes other f
 - OWL: core:EngagementMetric :engagementOf core:SocialPost.
 - SHACL: every served engagement metric that follows engagementOf resolves to a declared core:SocialPost.
 - UQL: SELECT ?d ?c WHERE { ?d a core:EngagementMetric ; postiz:engagementOf ?c . ?c a core:SocialPost }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-POSTIZ-AGENT-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).

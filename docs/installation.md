@@ -7,7 +7,7 @@ the path that matches how the operator intend to run it.
 
 - **Python 3.11 – 3.14**.
 - A reachable **Postiz instance** and an API token — use the managed service at
-  [postiz.com](https://postiz.com/) or deploy the operator's own (see
+  [postiz.com](https://postiz.com/) or deploy your own (see
   [Backing Platform](platform.md)).
 
 ## From PyPI (recommended)

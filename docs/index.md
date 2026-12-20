@@ -1,17 +1,23 @@
-# postiz-agent
+# Postiz
 
-Postiz Public API **client, MCP Server, and A2A agent** for the scion-sdk
-ecosystem — schedule, publish, and govern social-media content across every
-connected channel from a single typed tool surface.
+Connects Postiz so you can schedule posts to social channels, upload media, check analytics, and review comments on published posts.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `postiz-agent`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/postiz-agent)](https://pypi.org/project/postiz-agent/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/postiz-agent)](https://github.com/Knuckles-Team/postiz-agent/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/postiz-agent)
+- What posts are scheduled for the next two weeks?
+- How did last week's posts perform on each channel?
+- Upload this video and schedule it for Friday morning.
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Postiz tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install postiz-agent
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `postiz_create_post`, `postiz_update_post_settings`, `postiz_change_post_status`, `postiz_delete_post`.
 
 ## Overview
 

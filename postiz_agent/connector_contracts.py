@@ -138,6 +138,7 @@ CONTRACTS = (
             ToolStep(
                 tool="postiz_trigger_integration_tool",
                 params=(
+                    "confirm",
                     "data",
                     "integration_id",
                     "method_name",
@@ -151,6 +152,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -201,7 +206,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 tool="postiz_upload_file",
-                params=("file_path",),
+                params=(
+                    "confirm",
+                    "file_path",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -212,11 +220,16 @@ CONTRACTS = (
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
                     ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
                 tool="postiz_upload_file_content",
                 params=(
+                    "confirm",
                     "content_base64",
                     "file_name",
                     "mime_type",
@@ -231,11 +244,18 @@ CONTRACTS = (
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
                     ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
                 tool="postiz_upload_from_url",
-                params=("url",),
+                params=(
+                    "confirm",
+                    "url",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -245,6 +265,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -284,7 +308,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 tool="postiz_create_post",
-                params=("request",),
+                params=(
+                    "confirm",
+                    "request",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -294,6 +321,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -328,6 +359,7 @@ CONTRACTS = (
             ToolStep(
                 tool="postiz_change_post_status",
                 params=(
+                    "confirm",
                     "post_id",
                     "status",
                 ),
@@ -341,11 +373,16 @@ CONTRACTS = (
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
                     ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
                 tool="postiz_update_post_settings",
                 params=(
+                    "confirm",
                     "post_id",
                     "settings",
                 ),
@@ -359,11 +396,16 @@ CONTRACTS = (
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
                     ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
                 tool="postiz_update_release_id",
                 params=(
+                    "confirm",
                     "post_id",
                     "release_id",
                 ),
@@ -376,6 +418,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -402,6 +448,7 @@ CONTRACTS = (
             ToolStep(
                 tool="postiz_create_post_comment",
                 params=(
+                    "confirm",
                     "content",
                     "display_name",
                     "parent_id",
@@ -417,6 +464,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -534,7 +585,10 @@ CONTRACTS = (
         steps=(
             ToolStep(
                 tool="postiz_video_function",
-                params=("request",),
+                params=(
+                    "confirm",
+                    "request",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -544,12 +598,19 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
             ToolStep(
                 tool="postiz_generate_video",
-                params=("request",),
+                params=(
+                    "confirm",
+                    "request",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -559,6 +620,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -566,6 +631,7 @@ CONTRACTS = (
                 tool="postiz_start_clipping",
                 params=(
                     "clips",
+                    "confirm",
                     "fit",
                     "integrations",
                     "url",
@@ -579,6 +645,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -718,7 +788,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 tool="postiz_reset_credits",
-                params=("type",),
+                params=(
+                    "confirm",
+                    "type",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -728,6 +801,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -966,6 +1043,17 @@ LINKS = (
         ),
     ),
 )
+
+#: The effect of each tool whose name or signature does not state it. ``write`` changes
+#: only the graph; every tool that changes Postiz is declared destructive on its client method.
+EFFECTS = {
+    "postiz_get_post_analytics": "read",
+    "postiz_get_post_preview": "read",
+    "postiz_get_post_timeline": "read",
+    "postiz_ingest_analytics": "write",
+    "postiz_ingest_integrations": "write",
+    "postiz_ingest_posts": "write",
+}
 
 LOCATIONS = (
     DataLocation(

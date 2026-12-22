@@ -21,6 +21,41 @@ This specification grants no service access, credential creation, or deployment 
 
 No existing specification occurs in this repository; `specs/README.md` listed none.
 
+## Overlap check
+
+Considered: `listmonk-api` (it sends mail to a list and publishes nothing on a social network), `mattermost-mcp` (messages inside one team) and `owncast-agent` (one live stream on its own server). None schedules and publishes posts on connected social channels, so this connector does.
+
+## Cross-connector use cases
+
+Each question joins by the value of a property that both connectors serve. No link contract carries these joins today, so a query compares the values itself.
+
+### CQ-1 — Which published posts are still online as they were published?
+
+Classes: `SocialPost` here, `FetchedWebPage` from `webarchiver`.
+
+- Join keys: the public address of the post, `releaseURL` here and `finalUrl` there, both compared as normalized URLs.
+- OWL: `SocialPost` is a core class and `releaseURL` has the range `xsd:anyURI`; the fetched page carries `finalUrl`.
+- SHACL: a published post carries one `releaseURL`, and a draft carries none.
+- UQL: match the posts with a `releaseURL`, join the fetched pages with the same address, and return the posts without a page.
+
+### CQ-2 — Which mail campaigns and social posts went out on the same day?
+
+Classes: `SocialPost` here, `Campaign` from `listmonk-api`.
+
+- Join keys: the calendar day in UTC, from `publishDate` here and `sendAt` there.
+- OWL: `publishDate` has the domain `SocialPost` and the range `xsd:dateTime`; `sendAt` belongs to the campaign.
+- SHACL: a scheduled post carries one `publishDate`, and a scheduled campaign carries one `sendAt`.
+- UQL: match posts and campaigns, group both by day, and return the days that hold one of each.
+
+### CQ-3 — Which failed posts fall in an outage of the Postiz server?
+
+Classes: `SocialPost` and `ErrorState` here, `UptimeMonitor` and `HeartbeatStat` from `uptime-kuma-agent`.
+
+- Join keys: the host of the configured Postiz address and the host of `monitorUrl`, then the time of the post, `publishDate`, and the time of the heartbeat.
+- OWL: `ErrorState` is a `core:State` of the post lifecycle, and a post reaches it through its machine.
+- SHACL: a post is in exactly one lifecycle state.
+- UQL: match the posts in `ErrorState`, join the monitor by host, and return those whose `publishDate` lies in a period without a good heartbeat.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - API base path (Priority: P1)

@@ -1,6 +1,7 @@
 from typing import Any
 
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from postiz_agent.api.api_client_base import BaseApiClient
 from postiz_agent.postiz_models import (
@@ -12,6 +13,7 @@ from postiz_agent.postiz_models import (
 
 
 class VideoClient(BaseApiClient):
+    @destructive_operation
     @require_auth
     def postiz_generate_video(
         self, request: PostizVideoGenerationRequest
@@ -35,6 +37,7 @@ class VideoClient(BaseApiClient):
             return [PostizVideoGenerationResponseItem(**i) for i in data]
         return []
 
+    @destructive_operation
     @require_auth
     def postiz_video_function(
         self, request: PostizVideoFunctionRequest
@@ -56,6 +59,7 @@ class VideoClient(BaseApiClient):
 
 
 class ClippingClient(BaseApiClient):
+    @destructive_operation
     @require_auth
     def postiz_start_clipping(
         self,

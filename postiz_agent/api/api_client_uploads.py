@@ -5,6 +5,7 @@ import os
 from typing import Any
 
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from postiz_agent.api.api_client_base import BaseApiClient
 from postiz_agent.postiz_models import PostizUploadResponse
@@ -31,6 +32,7 @@ class UploadsClient(BaseApiClient):
         )
         return PostizUploadResponse(**self._json(response))
 
+    @destructive_operation
     @require_auth
     def postiz_upload_file(self, file_path: str) -> PostizUploadResponse:
         """Upload a media file from the connector host's filesystem to the media library.
@@ -43,6 +45,7 @@ class UploadsClient(BaseApiClient):
         with open(file_path, "rb") as f:
             return self._post_file(os.path.basename(file_path), f, None)
 
+    @destructive_operation
     @require_auth
     def postiz_upload_file_content(
         self, file_name: str, content_base64: str, mime_type: str | None = None
@@ -66,6 +69,7 @@ class UploadsClient(BaseApiClient):
             raise ValueError("content_base64 exceeds the 50 MiB inline upload limit")
         return self._post_file(os.path.basename(file_name), payload, mime_type)
 
+    @destructive_operation
     @require_auth
     def postiz_upload_from_url(self, url: str) -> PostizUploadResponse:
         """Have Postiz fetch a media file from a public HTTPS URL into the media library.

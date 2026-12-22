@@ -54,7 +54,8 @@
     "guardrails": {
       "approval_required": [
         "postiz_delete_channel",
-        "postiz_reset_credits"
+        "postiz_reset_credits",
+        "postiz_trigger_integration_tool"
       ],
       "never": [
         "delete a channel without approval",

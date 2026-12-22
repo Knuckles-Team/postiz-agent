@@ -42,6 +42,8 @@ The connector reads `POSTIZ_URL` (the `/api/public/v1` path is appended) and
 | `postiz_generate_video(request)` / `postiz_video_function(request)` | AI video generation (uses credits) |
 | `postiz_start_clipping` / `postiz_list_clippings` / `postiz_get_clipping` | Cut a long video into short clips (uses credits) |
 
+Every tool here that changes Postiz needs `confirm=true`, given only after the requester approved the call. Without it the call is refused.
+
 ## Recipe: a draft with an image
 ```json
 {"request": {"type": "draft", "date": "2027-03-01T15:00:00Z", "shortLink": false, "tags": [],

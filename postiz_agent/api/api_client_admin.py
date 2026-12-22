@@ -8,6 +8,7 @@ the instance through the same connector.
 from typing import Any
 
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from postiz_agent.api.api_client_base import BaseApiClient
 
@@ -74,6 +75,7 @@ class AdminClient(BaseApiClient):
             self.session.get(f"{self.base_url}/debug/activity", params=params)
         )
 
+    @destructive_operation
     @require_auth
     def postiz_reset_credits(self, type: str) -> dict[str, Any]:
         """Reset the organization's AI credits of one kind (super-admin key only).

@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from postiz_agent.api.api_client_base import BaseApiClient
 from postiz_agent.lifecycle import (
@@ -96,6 +97,7 @@ class PostsClient(BaseApiClient):
                 logger.debug("KG ingest: skipped (%s)", type(e).__name__)
         return [PostizPost(**p) for p in posts]
 
+    @destructive_operation
     @require_auth
     def postiz_create_post(
         self, request: PostizCreatePostRequest
@@ -140,6 +142,7 @@ class PostsClient(BaseApiClient):
                     self._publishing_store.enter(str(item["postId"]))
         return result
 
+    @destructive_operation
     @require_auth
     def postiz_delete_post(self, post_id: str) -> dict[str, Any]:
         """Delete (cancel) a post and every post of its group.
@@ -160,6 +163,7 @@ class PostsClient(BaseApiClient):
             }
         return result
 
+    @destructive_operation
     @require_auth
     def postiz_delete_post_by_group(self, group: str) -> dict[str, Any]:
         """Delete (cancel) every post of one post group.
@@ -196,6 +200,7 @@ class PostsClient(BaseApiClient):
             return [PostizMissingContentItem(**i) for i in data]
         return []
 
+    @destructive_operation
     @require_auth
     def postiz_update_release_id(self, post_id: str, release_id: str) -> dict[str, Any]:
         """Link a post to the provider item it was published as.
@@ -211,6 +216,7 @@ class PostsClient(BaseApiClient):
             )
         )
 
+    @destructive_operation
     @require_auth
     def postiz_update_post_settings(
         self, post_id: str, settings: dict[str, Any]
@@ -228,6 +234,7 @@ class PostsClient(BaseApiClient):
             )
         )
 
+    @destructive_operation
     @require_auth
     def postiz_change_post_status(
         self, post_id: str, status: Literal["draft", "schedule"]
@@ -277,6 +284,7 @@ class PreviewClient(BaseApiClient):
             self.session.get(f"{self.preview_url}/posts/{post_id}/comments")
         )
 
+    @destructive_operation
     def postiz_create_post_comment(
         self,
         post_id: str,

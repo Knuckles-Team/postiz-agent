@@ -84,10 +84,22 @@
     },
     "guardrails": {
       "approval_required": [
+        "postiz_change_post_status",
+        "postiz_create_post",
+        "postiz_create_post_comment",
         "postiz_delete_channel",
         "postiz_delete_post",
         "postiz_delete_post_by_group",
-        "postiz_reset_credits"
+        "postiz_generate_video",
+        "postiz_reset_credits",
+        "postiz_start_clipping",
+        "postiz_trigger_integration_tool",
+        "postiz_update_post_settings",
+        "postiz_update_release_id",
+        "postiz_upload_file",
+        "postiz_upload_file_content",
+        "postiz_upload_from_url",
+        "postiz_video_function"
       ],
       "never": [
         "publish a post without explicit approval",

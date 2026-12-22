@@ -45,6 +45,8 @@ The connector reads `POSTIZ_URL` (the `/api/public/v1` path is appended) and
 | `postiz_ingest_integrations()` | Land channels as `:SocialChannel` |
 | `postiz_get_channel_health(...)` and the other `debug` tools | Super-admin key only (403 otherwise) |
 
+Every tool here that changes Postiz needs `confirm=true`, given only after the requester approved the call. Without it the call is refused.
+
 ## Steps
 
 1. Check the key with `postiz_check_connection`. Verify it reports the key as accepted.

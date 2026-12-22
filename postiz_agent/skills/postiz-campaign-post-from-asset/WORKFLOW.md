@@ -22,7 +22,8 @@ tool below is a typed tool of the `postiz-mcp` server; through arbora call it wi
 3. **Upload.** Prefer reuse: `postiz_list_media(search=<file name>)`. Otherwise
    `postiz_upload_file_content(file_name, content_base64)` for bytes from another system
    (internal URLs are refused by Postiz), or `postiz_upload_from_url(url)` for a public
-   HTTPS URL. Keep the returned `id` and `path`.
+   HTTPS URL. Keep the returned `id` and `path`. This and each later step that changes
+   Postiz needs `confirm=true`, given only after the requester approved the call.
 4. **Draft.** `postiz_create_post(request={"type": "draft", "date": <publish time>,
    "shortLink": false, "tags": [], "posts": [{"integration": {"id": <channel>},
    "value": [{"content": <copy>, "image": [{"id": <media id>, "path": <media path>}]}],

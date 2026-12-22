@@ -1,6 +1,7 @@
 from typing import Any
 
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from postiz_agent.api.api_client_base import BaseApiClient
 from postiz_agent.postiz_models import PostizIntegration
@@ -47,6 +48,7 @@ class IntegrationsClient(BaseApiClient):
             self.session.get(f"{self.base_url}/social/{integration}", params=params)
         )
 
+    @destructive_operation
     @require_auth
     def postiz_delete_channel(self, integration_id: str) -> dict[str, Any]:
         """Disconnect and delete one channel, deleting its posts.
@@ -108,6 +110,7 @@ class IntegrationsClient(BaseApiClient):
             self.session.get(f"{self.base_url}/integration-settings/{integration_id}")
         )
 
+    @destructive_operation
     @require_auth
     def postiz_trigger_integration_tool(
         self,

@@ -8,10 +8,14 @@ module only adds the knowledge-graph ingest tools.
 
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
+from mcp.types import ToolAnnotations
 from pydantic import Field
 from scion_sdk.mcp.concurrency import run_blocking
 
 from postiz_agent.auth import get_client
+
+#: An ingest tool reads Postiz and changes only the graph.
+_GRAPH_WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 
 def _records(items) -> list[dict]:
@@ -23,7 +27,7 @@ def _records(items) -> list[dict]:
 
 
 def register_ingest_tools(mcp: FastMCP):
-    @mcp.tool(tags={"ingest"})
+    @mcp.tool(tags={"ingest"}, annotations=_GRAPH_WRITE)
     async def postiz_ingest_posts(
         start_date: str = Field(description="Window start, ISO-8601 UTC."),
         end_date: str = Field(description="Window end, ISO-8601 UTC."),
@@ -46,7 +50,7 @@ def register_ingest_tools(mcp: FastMCP):
         posts = _records(await run_blocking(client.postiz_list_posts, **kwargs))
         return {"listed": len(posts), "ingested": await ingest_posts(posts)}
 
-    @mcp.tool(tags={"ingest"})
+    @mcp.tool(tags={"ingest"}, annotations=_GRAPH_WRITE)
     async def postiz_ingest_integrations(
         client=Depends(get_client),
         ctx: Context | None = None,
@@ -60,7 +64,7 @@ def register_ingest_tools(mcp: FastMCP):
         integs = _records(await run_blocking(client.postiz_list_integrations))
         return {"listed": len(integs), "ingested": await ingest_integrations(integs)}
 
-    @mcp.tool(tags={"ingest"})
+    @mcp.tool(tags={"ingest"}, annotations=_GRAPH_WRITE)
     async def postiz_ingest_analytics(
         integration_id: str = Field(description="Channel id to read analytics for."),
         date: str = Field(default="7", description="Window in days."),

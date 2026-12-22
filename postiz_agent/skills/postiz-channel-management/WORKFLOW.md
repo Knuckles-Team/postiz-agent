@@ -36,6 +36,8 @@ The connector reads `POSTIZ_URL` (the `/api/public/v1` path is appended) and
 | `postiz_ingest_integrations()` | Land channels as `:SocialChannel` |
 | `postiz_get_channel_health(...)` and the other `debug` tools | Super-admin key only (403 otherwise) |
 
+Every tool here that changes Postiz needs `confirm=true`, given only after the requester approved the call. Without it the call is refused.
+
 ## Connecting a new account
 1. The provider's OAuth app credentials must be configured on the Postiz server first
    (for example `X_API_KEY`/`X_API_SECRET`, `LINKEDIN_CLIENT_ID`/`LINKEDIN_CLIENT_SECRET`,

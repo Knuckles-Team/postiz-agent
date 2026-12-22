@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-22
+
+### Breaking
+- Every tool that changes Postiz is served as destructive and asks for a confirmation. New in that list: `postiz_change_post_status`, `postiz_create_post`, `postiz_create_post_comment`, `postiz_generate_video`, `postiz_reset_credits`, `postiz_start_clipping`, `postiz_trigger_integration_tool`, `postiz_update_post_settings`, `postiz_update_release_id`, `postiz_upload_file`, `postiz_upload_file_content`, `postiz_upload_from_url` and `postiz_video_function`.
+
+### Changed
+- The three ingest tools are declared `write`: they read Postiz and change only the graph.
+- The wheel holds only the `postiz_agent` package.
+- The version follows 2.5.0, which was published on 2026-11-13. The versions 2.4.4 and 2.4.5 came after it, so 2.6.0 holds the changes of both.
+
 ## [2.4.5] - 2026-12-03
 
 ### Added
